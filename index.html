@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050b18">
+<title>AllGame Wiki: hướng dẫn, nhân vật, sự kiện, công cụ</title>
+<meta name="description" content="Trang tra cứu tổng hợp nhiều game bằng tiếng Việt: hướng dẫn, nhân vật, sự kiện và công cụ.">
+<style>
+  :root{
+    --bg:#050b18; --panel:#0c1630; --panel2:#101d3d; --line:#1d2d54;
+    --text:#e8eefc; --muted:#8fa0c4; --gold:#f5b942; --cyan:#4cc9f0;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:"Segoe UI",Roboto,Arial,sans-serif;line-height:1.6}
+  a{color:inherit;text-decoration:none}
+  a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+
+  /* Thanh menu */
+  .topbar{position:sticky;top:0;z-index:10;background:rgba(5,11,24,.92);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .topbar .wrap{display:flex;align-items:center;gap:20px;height:56px}
+  .brand{font-weight:800;font-size:18px;letter-spacing:.5px}
+  .brand span{color:var(--gold)}
+  nav{display:flex;gap:4px;overflow-x:auto;flex:1}
+  nav a{padding:6px 12px;border-radius:8px;color:var(--muted);white-space:nowrap;font-size:15px}
+  nav a:hover,nav a.on{background:var(--panel2);color:var(--text)}
+
+  /* Hero */
+  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);
+    background:
+      radial-gradient(600px 300px at 80% 20%,rgba(245,185,66,.22),transparent 70%),
+      radial-gradient(500px 300px at 10% 90%,rgba(76,201,240,.18),transparent 70%),
+      var(--bg)}
+  .hero .wrap{padding:64px 16px 56px}
+  .tag{display:inline-block;padding:4px 12px;border:1px solid var(--line);
+    border-radius:999px;color:var(--gold);font-size:13px;margin-bottom:14px}
+  .hero h1{font-size:clamp(38px,8vw,72px);line-height:1.05;margin:0 0 12px;font-weight:800}
+  .hero h1 em{font-style:normal;color:var(--gold)}
+  .hero p{color:var(--muted);font-size:18px;max-width:560px;margin:0 0 24px}
+
+  /* Tìm kiếm */
+  .search{display:flex;gap:8px;max-width:520px}
+  .search input{flex:1;padding:12px 16px;border-radius:12px;border:1px solid var(--line);
+    background:var(--panel);color:var(--text);font-size:16px}
+  .quick{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--muted);font-size:14px}
+  .quick a{padding:4px 12px;border-radius:999px;background:var(--panel2);color:var(--text)}
+  .quick a:hover{background:var(--line)}
+
+  /* Khối nội dung */
+  section.block{padding:40px 0 8px}
+  .head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}
+  .head h2{margin:0;font-size:24px}
+  .head a{color:var(--cyan);font-size:14px}
+
+  .grid{display:grid;gap:14px}
+  .g4{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    transition:border-color .15s}
+  .card:hover{border-color:var(--gold)}
+  .art{height:110px;display:flex;align-items:center;justify-content:center;font-size:44px}
+  .a1{background:linear-gradient(135deg,#27407a,#0c1630)}
+  .a2{background:linear-gradient(135deg,#7a4a1a,#0c1630)}
+  .a3{background:linear-gradient(135deg,#1a6a6f,#0c1630)}
+  .a4{background:linear-gradient(135deg,#6a1f4a,#0c1630)}
+  .card .body{padding:14px 16px 16px}
+  .card h3{margin:0 0 4px;font-size:17px}
+  .card p{margin:0;color:var(--muted);font-size:14px}
+  .badge{display:inline-block;margin-top:10px;padding:2px 10px;border-radius:999px;
+    font-size:12px;background:rgba(245,185,66,.15);color:var(--gold)}
+
+  /* Danh sách bài viết */
+  .list{display:grid;gap:10px}
+  .post{display:flex;justify-content:space-between;gap:16px;align-items:center;
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .post:hover{border-color:var(--cyan)}
+  .post b{display:block;font-weight:600}
+  .post small{color:var(--muted);white-space:nowrap}
+
+  /* Công cụ nổi bật */
+  .tool{display:flex;gap:16px;align-items:center;padding:20px;border-radius:14px;
+    background:linear-gradient(120deg,#1b2d5c,#0c1630);border:1px solid var(--line)}
+  .tool .ico{font-size:40px}
+  .tool h3{margin:0 0 4px}
+  .tool p{margin:0;color:var(--muted)}
+  .btn{margin-left:auto;padding:10px 18px;border-radius:10px;background:var(--gold);
+    color:#1a1200;font-weight:700;white-space:nowrap}
+
+  .empty{display:none;color:var(--muted);padding:12px 0}
+
+  footer{margin-top:56px;border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px}
+  footer .links{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+  footer .links a:hover{color:var(--text)}
+
+  @media (max-width:560px){
+    .tool{flex-direction:column;align-items:flex-start}
+    .btn{margin-left:0}
+    .post{flex-direction:column;align-items:flex-start;gap:2px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html">All<span>Game</span></a>
+    <nav aria-label="Menu chính">
+      <a class="on" href="index.html">Tổng quan</a>
+      <a href="#games">Game</a>
+      <a href="#su-kien">Sự kiện</a>
+      <a href="#bai-viet">Bài hướng dẫn</a>
+      <a href="#cong-cu">Công cụ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap">
+      <span class="tag">GAME WIKI &amp; GUIDES</span>
+      <h1>All<em>Game</em></h1>
+      <p>Thư viện tra cứu bằng tiếng Việt cho các game mình đang chơi: hướng dẫn, nhân vật, sự kiện và công cụ tính toán.</p>
+
+      <form class="search" role="search" onsubmit="return false">
+        <input id="q" type="search" placeholder="Tìm game, nhân vật, bài hướng dẫn…" aria-label="Tìm kiếm">
+      </form>
+      <div class="quick">
+        Tìm nhanh:
+        <a href="#games">Game</a>
+        <a href="#su-kien">Sự kiện</a>
+        <a href="#bai-viet">Bài viết</a>
+        <a href="#cong-cu">Công cụ</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <!-- DANH MỤC GAME -->
+    <section class="block" id="games">
+      <div class="head"><h2>Chọn game</h2></div>
+      <div class="grid g4 filterable">
+        <a class="card" href="game1.html" data-k="game 1 tien hiep nhan vat">
+          <div class="art a1">⚔️</div>
+          <div class="body"><h3>Game 1</h3><p>Nhân vật, build, trang bị.</p></div>
+        </a>
+        <a class="card" href="game2.html" data-k="game 2 hanh dong">
+          <div class="art a2">🏯</div>
+          <div class="body"><h3>Game 2</h3><p>Nhiệm vụ, bản đồ, vật phẩm.</p></div>
+        </a>
+        <a class="card" href="game3.html" data-k="game 3 chien thuat">
+          <div class="art a3">🛡️</div>
+          <div class="body"><h3>Game 3</h3><p>Đội hình, kỹ năng, mẹo chơi.</p></div>
+        </a>
+        <a class="card" href="#" data-k="game 4 sap ra mat">
+          <div class="art a4">✨</div>
+          <div class="body"><h3>Game 4</h3><p>Sắp cập nhật.</p></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- SỰ KIỆN -->
+    <section class="block" id="su-kien">
+      <div class="head"><h2>Sự kiện nổi bật</h2><a href="#">Xem tất cả sự kiện</a></div>
+      <div class="grid g3 filterable">
+        <a class="card" href="#" data-k="dai chien bau vat su kien">
+          <div class="art a2">🏆</div>
+          <div class="body"><h3>Đại Chiến Báu Vật</h3><p>Báu vật mới vừa mở.</p><span class="badge">Còn 2 ngày</span></div>
+        </a>
+        <a class="card" href="#" data-k="mua giai su kien">
+          <div class="art a1">🌙</div>
+          <div class="body"><h3>Sự Kiện Mùa Giải</h3><p>Mùa giải mới đã bắt đầu.</p><span class="badge">Đang diễn ra</span></div>
+        </a>
+        <a class="card" href="#" data-k="cao may man su kien">
+          <div class="art a3">🎁</div>
+          <div class="body"><h3>Cào May Mắn</h3><p>Phần thưởng đang chờ bạn.</p><span class="badge">Sắp mở</span></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- CÔNG CỤ -->
+    <section class="block" id="cong-cu">
+      <div class="head"><h2>Công cụ</h2></div>
+      <div class="tool filterable-one" data-k="cong cu toi uu suc manh tinh">
+        <div class="ico">🧮</div>
+        <div>
+          <h3>Tối ưu sức mạnh</h3>
+          <p>Nhập chỉ số để dự đoán kết quả và gợi ý nâng cấp.</p>
+        </div>
+        <a class="btn" href="#">Mở công cụ</a>
+      </div>
+    </section>
+
+    <!-- BÀI VIẾT -->
+    <section class="block" id="bai-viet">
+      <div class="head"><h2>Bài hướng dẫn</h2><a href="#">Xem tất cả bài</a></div>
+      <div class="list filterable">
+        <a class="post" href="#" data-k="mua moi chuan bi">
+          <div><b>Mùa mới: có gì thay đổi và cần chuẩn bị gì</b></div><small>13/12/2026</small>
+        </a>
+        <a class="post" href="#" data-k="trang bi cuoi mua">
+          <div><b>Trang bị cuối mùa: nên giữ hay bán</b></div><small>09/12/2026</small>
+        </a>
+        <a class="post" href="#" data-k="cua hang lai buon">
+          <div><b>Cửa hàng lái buôn: món nào gặp là mua</b></div><small>07/12/2026</small>
+        </a>
+        <a class="post" href="#" data-k="the luc nuoi duong">
+          <div><b>Thể lực nên dồn vào đâu để lợi nhất</b></div><small>02/12/2026</small>
+        </a>
+      </div>
+      <p class="empty" id="empty">Không tìm thấy kết quả. Thử từ khóa ngắn hơn, ví dụ "game" hoặc "mùa".</p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="#">Giới thiệu</a>
+      <a href="#">Liên hệ</a>
+      <a href="#">Chính sách bảo mật</a>
+      <a href="#">Điều khoản sử dụng</a>
+    </div>
+    <div>Trang tra cứu của cộng đồng, không liên kết với nhà phát hành game. Hình ảnh và dữ liệu thuộc bản quyền nhà phát hành.</div>
+  </div>
+</footer>
+
+<script>
+  // Lọc nhanh theo từ khóa: gõ vào ô tìm kiếm là ẩn/hiện các thẻ
+  var q = document.getElementById('q');
+  var items = document.querySelectorAll('[data-k]');
+  var empty = document.getElementById('empty');
+
+  function bo(s){ // bỏ dấu tiếng Việt để tìm dễ hơn
+    return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+  }
+  q.addEventListener('input', function(){
+    var kw = bo(q.value.trim());
+    var shown = 0;
+    items.forEach(function(el){
+      var text = bo(el.textContent + ' ' + el.getAttribute('data-k'));
+      var ok = !kw || text.indexOf(kw) !== -1;
+      el.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    });
+    empty.style.display = (kw && shown === 0) ? 'block' : 'none';
+  });
+</script>
+</body>
+</html>

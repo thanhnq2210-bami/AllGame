@@ -1,0 +1,49 @@
+:root{--bg:#050b18;--panel:#0c1630;--panel2:#101d3d;--line:#1d2d54;--text:#e8eefc;--muted:#8fa0c4;--gold:#f5b942;--cyan:#4cc9f0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",Roboto,Arial,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.topbar{position:sticky;top:0;z-index:10;background:rgba(5,11,24,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:20px;height:56px}
+.brand{font-weight:800;font-size:18px}.brand span{color:var(--gold)}
+nav{display:flex;gap:4px;overflow-x:auto;flex:1}
+nav a{padding:6px 12px;border-radius:8px;color:var(--muted);white-space:nowrap;font-size:15px}
+nav a:hover,nav a.on{background:var(--panel2);color:var(--text)}
+.pagehead{padding:32px 0 16px;border-bottom:1px solid var(--line);margin-bottom:20px;
+  background:radial-gradient(500px 200px at 85% 0,rgba(245,185,66,.16),transparent 70%)}
+.crumb{color:var(--muted);font-size:14px}.crumb a:hover{color:var(--text)}
+.pagehead h1{margin:6px 0 4px;font-size:clamp(28px,6vw,44px)}
+.pagehead p{margin:0;color:var(--muted)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.tools input,.tools select{padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-size:15px}
+.tools input{flex:1;min-width:200px;max-width:380px}
+.chipb{padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--text);cursor:pointer;font-size:14px}
+.chipb.on,.chipb:hover{border-color:var(--gold);color:var(--gold)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.card:hover{border-color:var(--gold)}
+.art{height:110px;display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:800;color:rgba(255,255,255,.85)}
+.a1{background:linear-gradient(135deg,#27407a,#0c1630)}.a2{background:linear-gradient(135deg,#7a4a1a,#0c1630)}
+.a3{background:linear-gradient(135deg,#1a6a6f,#0c1630)}.a4{background:linear-gradient(135deg,#6a1f4a,#0c1630)}
+.card .body{padding:12px 14px 14px}.card h3{margin:0 0 2px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:14px}
+.badge{display:inline-block;margin-top:8px;padding:2px 10px;border-radius:999px;font-size:12px;background:rgba(245,185,66,.15);color:var(--gold)}
+.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th,td{padding:12px 16px;text-align:left;border-top:1px solid var(--line)}
+th{border-top:none;background:var(--panel2);color:var(--muted);font-weight:600;font-size:14px;cursor:pointer;user-select:none;white-space:nowrap}
+th:hover{color:var(--text)}
+tbody tr:hover{background:var(--panel2)}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+.toc{position:sticky;top:72px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.toc b{display:block;margin-bottom:8px;color:var(--muted);font-weight:600;font-size:14px}
+.toc a{display:block;padding:6px 8px;border-radius:8px;color:var(--muted);font-size:15px}
+.toc a:hover{background:var(--panel2);color:var(--text)}
+article{max-width:70ch}
+article h2{margin:28px 0 8px;font-size:24px;scroll-margin-top:72px}
+article h2:first-child{margin-top:0}
+article p,article li{color:#c9d4ef}
+article .note{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:8px;padding:10px 14px;margin:14px 0}
+.empty{display:none;color:var(--muted);padding:12px 0}
+footer{margin-top:56px;border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:14px}
+@media (max-width:760px){.layout{grid-template-columns:1fr}.toc{position:static}}

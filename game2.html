@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050b18">
+<title>Game 2: bảng dữ liệu | AllGame</title>
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<header class="topbar"><div class="wrap"><a class="brand" href="index.html">All<span>Game</span></a>
+<nav aria-label="Menu chính"><a href="index.html">Tổng quan</a><a class="on" href="index.html#games">Game</a><a href="index.html#su-kien">Sự kiện</a><a href="index.html#bai-viet">Bài hướng dẫn</a><a href="index.html#cong-cu">Công cụ</a></nav></div></header>
+<div class="pagehead"><div class="wrap">
+  <div class="crumb"><a href="index.html">Tổng quan</a> / Game 2</div>
+  <h1>Game 2: bảng vật phẩm</h1>
+  <p>Bấm tiêu đề cột để sắp xếp, dùng bộ lọc để thu hẹp kết quả.</p>
+</div></div>
+<main class="wrap">
+  <div class="tools">
+    <input id="q" type="search" placeholder="Tìm theo tên…" aria-label="Tìm theo tên">
+    <select id="sel" aria-label="Lọc theo hệ phái">
+      <option value="">Mọi hệ phái</option><option value="kiem">Kiếm</option><option value="phap">Pháp</option><option value="cung">Cung</option>
+    </select>
+    <button class="chipb on" data-f="">Mọi cấp sao</button>
+    <button class="chipb" data-f="5">5 sao</button>
+    <button class="chipb" data-f="4">4 sao</button>
+    <button class="chipb" data-f="3">3 sao</button>
+  </div>
+  <div class="tablebox">
+    <table>
+      <thead><tr><th data-s>Tên</th><th data-s>Cấp sao</th><th data-s>Hệ phái</th><th data-s>Sức mạnh</th><th data-s>Map</th></tr></thead>
+      <tbody>
+        <tr data-t="5" data-h="kiem"><td>Thanh Phong Kiếm</td><td>5</td><td>Kiếm</td><td>1200</td><td>Núi Tuyết</td></tr>
+        <tr data-t="4" data-h="kiem"><td>Hộ Tâm Giáp</td><td>4</td><td>Kiếm</td><td>860</td><td>Rừng Cổ</td></tr>
+        <tr data-t="5" data-h="phap"><td>Thiên Lôi Trượng</td><td>5</td><td>Pháp</td><td>1150</td><td>Đền Nguyên Thủy</td></tr>
+        <tr data-t="3" data-h="phap"><td>Linh Khí Bội</td><td>3</td><td>Pháp</td><td>420</td><td>Rừng Cổ</td></tr>
+        <tr data-t="4" data-h="cung"><td>Truy Phong Cung</td><td>4</td><td>Cung</td><td>910</td><td>Núi Tuyết</td></tr>
+        <tr data-t="3" data-h="cung"><td>Ngân Tiễn</td><td>3</td><td>Cung</td><td>380</td><td>Đền Nguyên Thủy</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="empty" id="empty">Không có dòng nào khớp. Thử bỏ bớt bộ lọc.</p>
+</main>
+<footer><div class="wrap">Trang tra cứu của cộng đồng, không liên kết với nhà phát hành game. Hình ảnh và dữ liệu thuộc bản quyền nhà phát hành.</div></footer>
+<script src="game.js"></script>
+</body>
+</html>

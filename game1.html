@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050b18">
+<title>Game 1: nhân vật | AllGame</title>
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<header class="topbar"><div class="wrap"><a class="brand" href="index.html">All<span>Game</span></a>
+<nav aria-label="Menu chính"><a href="index.html">Tổng quan</a><a class="on" href="index.html#games">Game</a><a href="index.html#su-kien">Sự kiện</a><a href="index.html#bai-viet">Bài hướng dẫn</a><a href="index.html#cong-cu">Công cụ</a></nav></div></header>
+<div class="pagehead"><div class="wrap">
+  <div class="crumb"><a href="index.html">Tổng quan</a> / Game 1</div>
+  <h1>Game 1: nhân vật</h1>
+  <p>Danh sách nhân vật, lọc theo hệ phái.</p>
+</div></div>
+<main class="wrap">
+  <div class="tools">
+    <input id="q" type="search" placeholder="Tìm nhân vật…" aria-label="Tìm nhân vật">
+    <button class="chipb on" data-f="">Tất cả</button>
+    <button class="chipb" data-f="kiem">Kiếm</button>
+    <button class="chipb" data-f="phap">Pháp</button>
+    <button class="chipb" data-f="cung">Cung</button>
+  </div>
+  <div class="grid">
+    <a class="card" href="#" data-t="kiem" data-k="kiem si"><div class="art a1">K</div><div class="body"><h3>Kiếm Tiên</h3><p>Sát thương cận chiến cao.</p><span class="badge">Kiếm</span></div></a>
+    <a class="card" href="#" data-t="kiem" data-k="ho ve"><div class="art a2">H</div><div class="body"><h3>Hộ Vệ</h3><p>Phòng thủ, chịu đòn tốt.</p><span class="badge">Kiếm</span></div></a>
+    <a class="card" href="#" data-t="phap" data-k="phap su"><div class="art a3">P</div><div class="body"><h3>Pháp Sư</h3><p>Sát thương phép diện rộng.</p><span class="badge">Pháp</span></div></a>
+    <a class="card" href="#" data-t="phap" data-k="duoc su hoi mau"><div class="art a4">D</div><div class="body"><h3>Dược Sư</h3><p>Hồi máu, hỗ trợ đội.</p><span class="badge">Pháp</span></div></a>
+    <a class="card" href="#" data-t="cung" data-k="cung thu"><div class="art a1">C</div><div class="body"><h3>Cung Thủ</h3><p>Đánh xa, tốc độ nhanh.</p><span class="badge">Cung</span></div></a>
+    <a class="card" href="#" data-t="cung" data-k="sat thu"><div class="art a2">S</div><div class="body"><h3>Sát Thủ</h3><p>Bạo kích cao, máu thấp.</p><span class="badge">Cung</span></div></a>
+  </div>
+  <p class="empty" id="empty">Không tìm thấy nhân vật. Thử từ khóa ngắn hơn hoặc chọn "Tất cả".</p>
+</main>
+<footer><div class="wrap">Trang tra cứu của cộng đồng, không liên kết với nhà phát hành game. Hình ảnh và dữ liệu thuộc bản quyền nhà phát hành.</div></footer>
+<script src="game.js"></script>
+</body>
+</html>
